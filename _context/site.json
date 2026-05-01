@@ -1,0 +1,79 @@
+{
+  "domain": "advogadogoiano.com.br",
+  "business_name": "KX Jurídico Especializado",
+  "tagline": "Núcleos de especialidades jurídicas com agilidade e efetividade",
+  "hero_headline": null,
+  "hero_sub": null,
+  "primary_cta": {
+    "label": "Fale com o escritório",
+    "href": "https://wa.me/556299116800"
+  },
+  "secondary_cta": {
+    "label": "Conheça as especialidades",
+    "href": "#features"
+  },
+  "colors": {
+    "primary": "#1A1F2E",
+    "primary_fg": "#FAF7EE",
+    "accent": "#A48955",
+    "surface": "#FAF7EE",
+    "ink": "#0F1218",
+    "muted": "#5C5749",
+    "soft": "#F0EBE0",
+    "inferred": true,
+    "source_note": "Existing site exposes only #92C348 (light green) on a near-white #EDEEE9 surface — a weak accent for a serious B2B law firm. The redesign uses the Luxury/Refined archetype palette (deep navy + antique gold on cream) which fits Pessoas-Jurídicas positioning. Confirm with the lead before sending the preview."
+  },
+  "fonts": {
+    "heading": "Lora",
+    "body": "Inter Tight",
+    "import_url": "https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Inter+Tight:wght@400;500;600;700&display=swap",
+    "inferred": true
+  },
+  "logo_url": "https://storage.googleapis.com/wzukusers/user-34859412/sites/49587589/5cf7021d836dbronGsP0/Logo-01---fundo-claro.png",
+  "logo_url_status": "403 — GCS bucket blocks hotlinking. Do NOT reference this URL from the build; either ask the lead for a logo file or typeset 'KX Jurídico' as a wordmark.",
+  "hero_image_url": null,
+  "favicon_url": null,
+  "lang": "pt-BR",
+  "tone": "formal-corporate",
+  "owner": {
+    "name": "Eduardo Kleber Xavier",
+    "oab": "OAB-GO 47.364",
+    "specialties": ["Direito Empresarial", "Terceiro Setor", "Direito Público", "Arbitragem"]
+  },
+  "team": [
+    { "name": "Eduardo Kleber Xavier", "oab": "OAB-GO 47.364", "areas": ["Direito Empresarial", "Terceiro Setor", "Direito Público", "Arbitragem"] },
+    { "name": "Amanda Isabelle Carvalho Rosado", "oab": "OAB-GO 47.704", "areas": ["Direito Trabalhista"] },
+    { "name": "Angélica Berquó Camêlo", "oab": "OAB-GO 19.380", "areas": ["Direito Civil e Processo Civil", "Relações de Consumo", "Negociação"] },
+    { "name": "Débora Lemos Lorencine", "oab": "OAB-GO 66.659", "areas": [] },
+    { "name": "Nathan Gonçalves Xavier", "oab": "OAB-GO 66.888", "areas": [] },
+    { "name": "Lais Rabelo de Souza", "oab": null, "areas": ["Direito Previdenciário"] }
+  ],
+  "practice_areas": [
+    "Direito Tributário",
+    "Direito Público",
+    "Direito Empresarial",
+    "Direito Trabalhista",
+    "Terceiro Setor",
+    "Recuperação de Crédito",
+    "Relações de Consumo"
+  ],
+  "contact": {
+    "phone": "+55 62 4141-1234",
+    "whatsapp": "+5562991168800",
+    "whatsapp_url": "https://api.whatsapp.com/send?phone=5562991168800",
+    "email": "contato@advogadogoiano.com.br",
+    "address": "Centro Empresarial Sebba, Rua C-255, nº 270, Sala 917, Setor Nova Suíça, Goiânia - GO, CEP 74280-010",
+    "maps_url": "https://goo.gl/maps/TC1FwxLiyR5RyiLy6",
+    "hours": null
+  },
+  "social": {
+    "linkedin": "https://www.linkedin.com/company/advogadogoiano",
+    "facebook": "https://www.facebook.com/advogadogoiano",
+    "instagram": "https://www.instagram.com/eduardokleberadv",
+    "instagram_note": "founder's personal account (Eduardo Kleber) — used as the firm's main IG presence",
+    "twitter": null,
+    "youtube": null,
+    "tiktok": null
+  },
+  "current_stack": ["HostGator MyWebsiteBuilder (drag-and-drop)", "Google Analytics"]
+}

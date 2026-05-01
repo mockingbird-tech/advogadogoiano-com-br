@@ -1,0 +1,46 @@
+---
+interface Props {
+  mission: string;
+  vision: string;
+  founderBio: string;
+}
+
+const { mission, vision, founderBio } = Astro.props;
+---
+
+<section id="sobre" class="border-y border-ink/10 bg-primary text-primary-fg">
+  <div class="mx-auto max-w-6xl px-6 py-24 md:py-28">
+    <div class="max-w-2xl">
+      <p class="text-xs font-medium uppercase tracking-[0.2em] text-accent">Sobre</p>
+      <h2 class="mt-4 font-display text-3xl font-semibold md:text-4xl">
+        Educação financeira no Direito empresarial
+      </h2>
+    </div>
+
+    <div class="mt-14 grid gap-12 md:grid-cols-2">
+      <div>
+        <p class="font-mono text-xs tabular-nums tracking-widest text-accent">MISSÃO</p>
+        <p class="mt-4 text-lg leading-relaxed text-primary-fg/90">
+          <span class="float-left mr-3 font-display text-6xl leading-[0.85] text-accent">
+            {mission.charAt(0)}
+          </span>
+          {mission.slice(1)}
+        </p>
+      </div>
+
+      <div>
+        <p class="font-mono text-xs tabular-nums tracking-widest text-accent">VISÃO</p>
+        <p class="mt-4 text-lg leading-relaxed text-primary-fg/90">{vision}</p>
+      </div>
+    </div>
+
+    <figure class="mt-16 border-t border-accent/30 pt-10 md:mt-20">
+      <blockquote class="font-display text-2xl italic leading-snug text-primary-fg md:text-3xl">
+        "{founderBio}"
+      </blockquote>
+      <figcaption class="mt-5 text-sm text-primary-fg/70">
+        Eduardo Kleber Xavier · <span class="font-mono tabular-nums">OAB-GO 47.364</span> · sócio-fundador
+      </figcaption>
+    </figure>
+  </div>
+</section>

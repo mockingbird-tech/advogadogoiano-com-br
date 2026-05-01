@@ -1,0 +1,114 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import Especialidades from "../components/Especialidades.astro";
+import Equipe from "../components/Equipe.astro";
+import Sobre from "../components/Sobre.astro";
+import Contato from "../components/Contato.astro";
+
+const businessName = "KX Jurídico Especializado";
+const tagline = "Núcleos de especialidades jurídicas com agilidade e efetividade";
+
+const areas = [
+  {
+    title: "Direito Tributário",
+    summary:
+      "Anulatória de débito fiscal · recuperação de créditos · defesa em procedimentos administrativos · consultoria de incidência tributária.",
+  },
+  {
+    title: "Direito Público",
+    summary:
+      "Defesa em procedimentos administrativos e judiciais · assessoria a partidos, prefeituras e entes públicos · compliance.",
+  },
+  {
+    title: "Direito Empresarial",
+    summary:
+      "Constituição, fusão, cisão e incorporação · contratos empresariais · governança corporativa · franquias · recuperação e falência.",
+  },
+  {
+    title: "Direito Trabalhista",
+    summary:
+      "Defesa na Justiça do Trabalho, MPT e MTE · estratégias de redução de passivo · acompanhamento de rescisões.",
+  },
+  {
+    title: "Terceiro Setor",
+    summary:
+      "OSCs, fundações, OSCIPs, cooperativas e entidades religiosas · estruturação institucional · captação de recursos.",
+  },
+  {
+    title: "Recuperação de Crédito",
+    summary:
+      "Cobrança e execução de títulos · negociação com devedores · busca e apreensão · habilitação em falências.",
+  },
+  {
+    title: "Relações de Consumo",
+    summary:
+      "Contratos de consumo · defesa em PROCON e MP · auditoria de contingências · assessoria em recall.",
+  },
+];
+
+const attorneys = [
+  {
+    name: "Eduardo Kleber Xavier",
+    oab: "OAB-GO 47.364",
+    areas: ["Direito Empresarial", "Terceiro Setor", "Direito Público", "Arbitragem"],
+  },
+  {
+    name: "Amanda Isabelle Carvalho Rosado",
+    oab: "OAB-GO 47.704",
+    areas: ["Direito Trabalhista"],
+  },
+  {
+    name: "Angélica Berquó Camêlo",
+    oab: "OAB-GO 19.380",
+    areas: ["Direito Civil e Processo Civil", "Relações de Consumo", "Negociação"],
+  },
+  {
+    name: "Débora Lemos Lorencine",
+    oab: "OAB-GO 66.659",
+    areas: ["Direito Extrajudicial e Cartorário"],
+  },
+  {
+    name: "Nathan Gonçalves Xavier",
+    oab: "OAB-GO 66.888",
+    areas: ["Direito Tributário"],
+  },
+  {
+    name: "Lais Rabelo de Souza",
+    oab: null,
+    areas: ["Direito Previdenciário"],
+  },
+];
+
+const mission =
+  "Oferecer Serviços Jurídicos de excelência e alta eficiência para Pessoas Jurídicas, prezando sempre pela velocidade nos procedimentos.";
+
+const vision =
+  "Ser referência como o mais avançado e eficiente escritório de advocacia especializado em serviços jurídicos para Pessoas Jurídicas.";
+
+const founderBio =
+  "Advogado, goiano, apreciador de boas amizades, apaixonado por Direito Empresarial. Diz que os sonhos devem ser maiores que qualquer amor ancorado.";
+---
+
+<Layout
+  title={`${businessName} · ${tagline}`}
+  description={tagline}
+>
+  <Hero />
+  <Especialidades areas={areas} />
+  <Equipe attorneys={attorneys} />
+  <Sobre mission={mission} vision={vision} founderBio={founderBio} />
+  <Contato
+    whatsappUrl="https://api.whatsapp.com/send?phone=5562991168800"
+    whatsappLabel="(62) 99116-8800"
+    email="contato@advogadogoiano.com.br"
+    phone="+55 62 4141-1234"
+    address="Centro Empresarial Sebba · Rua C-255, nº 270, Sala 917 · Setor Nova Suíça · Goiânia/GO · CEP 74280-010"
+    mapsUrl="https://goo.gl/maps/TC1FwxLiyR5RyiLy6"
+    social={{
+      linkedin: "https://www.linkedin.com/company/advogadogoiano",
+      facebook: "https://www.facebook.com/advogadogoiano",
+      instagram: "https://www.instagram.com/eduardokleberadv",
+    }}
+  />
+</Layout>

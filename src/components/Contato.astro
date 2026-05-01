@@ -1,0 +1,109 @@
+---
+interface Props {
+  whatsappUrl: string;
+  whatsappLabel: string;
+  email: string;
+  phone: string;
+  address: string;
+  mapsUrl: string;
+  social: {
+    linkedin?: string | null;
+    facebook?: string | null;
+    instagram?: string | null;
+  };
+}
+
+const { whatsappUrl, whatsappLabel, email, phone, address, mapsUrl, social } = Astro.props;
+---
+
+<section id="contato" class="bg-surface">
+  <div class="mx-auto max-w-6xl px-6 py-24 md:py-28">
+    <div class="max-w-2xl">
+      <p class="text-xs font-medium uppercase tracking-[0.2em] text-accent">Contato</p>
+      <h2 class="mt-4 font-display text-3xl font-semibold text-ink md:text-4xl">
+        Fale com o escritório
+      </h2>
+      <p class="mt-5 text-pretty text-lg text-muted">
+        Resposta em até 24 horas úteis pelo canal de sua preferência.
+      </p>
+    </div>
+
+    <div class="mt-14 grid gap-px bg-ink/10 md:grid-cols-3">
+      <a
+        href={whatsappUrl}
+        class="group bg-surface p-8 transition hover:bg-soft"
+      >
+        <p class="font-mono text-xs tabular-nums tracking-widest text-accent">WHATSAPP</p>
+        <p class="mt-3 font-display text-xl font-semibold text-ink">{whatsappLabel}</p>
+        <p class="mt-2 text-sm text-muted">Toque para abrir conversa →</p>
+      </a>
+
+      <a
+        href={`tel:${phone.replace(/[^+\d]/g, "")}`}
+        class="group bg-surface p-8 transition hover:bg-soft"
+      >
+        <p class="font-mono text-xs tabular-nums tracking-widest text-accent">TELEFONE</p>
+        <p class="mt-3 font-display text-xl font-semibold text-ink">{phone}</p>
+        <p class="mt-2 text-sm text-muted">Atendimento comercial</p>
+      </a>
+
+      <a
+        href={`mailto:${email}`}
+        class="group bg-surface p-8 transition hover:bg-soft"
+      >
+        <p class="font-mono text-xs tabular-nums tracking-widest text-accent">EMAIL</p>
+        <p class="mt-3 break-all font-display text-xl font-semibold text-ink">{email}</p>
+        <p class="mt-2 text-sm text-muted">Documentos e propostas</p>
+      </a>
+    </div>
+
+    <div class="mt-12 grid gap-12 border-t border-ink/10 pt-12 md:grid-cols-2">
+      <div>
+        <p class="font-mono text-xs tabular-nums tracking-widest text-accent">ENDEREÇO</p>
+        <address class="mt-3 not-italic text-base leading-relaxed text-ink">
+          {address}
+        </address>
+        <a
+          href={mapsUrl}
+          class="mt-4 inline-flex items-center text-sm font-medium text-ink underline decoration-accent decoration-2 underline-offset-4 transition hover:text-accent"
+        >
+          Abrir no Google Maps →
+        </a>
+      </div>
+
+      <div>
+        <p class="font-mono text-xs tabular-nums tracking-widest text-accent">REDES</p>
+        <ul class="mt-3 space-y-2 text-base">
+          {social.linkedin && (
+            <li>
+              <a href={social.linkedin} class="text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-accent">
+                LinkedIn · KX Jurídico
+              </a>
+            </li>
+          )}
+          {social.facebook && (
+            <li>
+              <a href={social.facebook} class="text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-accent">
+                Facebook
+              </a>
+            </li>
+          )}
+          {social.instagram && (
+            <li>
+              <a href={social.instagram} class="text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-accent">
+                Instagram · @eduardokleberadv
+              </a>
+            </li>
+          )}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="border-t border-ink/10 bg-surface">
+  <div class="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-10 text-sm text-muted md:flex-row md:items-center md:justify-between">
+    <p>KX Jurídico Especializado · OAB-GO 47.364</p>
+    <p>Copyright © Todos os direitos reservados {new Date().getFullYear()}</p>
+  </div>
+</footer>

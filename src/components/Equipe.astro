@@ -1,0 +1,49 @@
+---
+interface Attorney {
+  name: string;
+  oab: string | null;
+  areas: string[];
+}
+
+interface Props {
+  attorneys: Attorney[];
+}
+
+const { attorneys } = Astro.props;
+---
+
+<section id="equipe" class="bg-surface">
+  <div class="mx-auto max-w-6xl px-6 py-24 md:py-28">
+    <div class="max-w-2xl">
+      <p class="text-xs font-medium uppercase tracking-[0.2em] text-accent">
+        Equipe <span class="gold-rule mx-3 align-middle"></span> {attorneys.length} advogados nomeados
+      </p>
+      <h2 class="mt-4 font-display text-3xl font-semibold text-ink md:text-4xl">
+        Quem assina pelo seu caso
+      </h2>
+      <p class="mt-5 text-pretty text-lg text-muted">
+        Advogados com OAB-GO em exercício, distribuídos por especialidade.
+      </p>
+    </div>
+
+    <ul class="mt-14 grid gap-x-12 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+      {
+        attorneys.map((a) => (
+          <li class="border-t border-accent/30 pt-5">
+            <p class="font-display text-lg font-semibold leading-tight text-ink md:text-xl">
+              {a.name}
+            </p>
+            {a.oab && (
+              <p class="mt-1 font-mono text-sm tabular-nums text-accent">{a.oab}</p>
+            )}
+            {a.areas.length > 0 && (
+              <p class="mt-3 text-sm text-muted">
+                {a.areas.join(" · ")}
+              </p>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

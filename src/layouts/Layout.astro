@@ -1,0 +1,65 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = "Escritório de advocacia em Goiânia. Núcleos de especialidades jurídicas com agilidade e efetividade para Pessoas Jurídicas.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#1A1F2E" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Inter+Tight:wght@400;500;600;700&display=swap"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "LegalService",
+      "name": "KX Jurídico Especializado",
+      "url": "https://advogadogoiano.com.br",
+      "description": description,
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Rua C-255, nº 270, Sala 917, Setor Nova Suíça",
+        "addressLocality": "Goiânia",
+        "addressRegion": "GO",
+        "postalCode": "74280-010",
+        "addressCountry": "BR",
+      },
+      "telephone": "+55-62-4141-1234",
+      "email": "contato@advogadogoiano.com.br",
+      "sameAs": [
+        "https://www.linkedin.com/company/advogadogoiano",
+        "https://www.facebook.com/advogadogoiano",
+        "https://www.instagram.com/eduardokleberadv",
+      ],
+    })} />
+
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  @import "../styles/global.css";
+</style>

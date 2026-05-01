@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface: #FAF7EE;
+  --color-ink: #0F1218;
+  --color-muted: #5C5749;
+  --color-primary: #1A1F2E;
+  --color-primary-fg: #FAF7EE;
+  --color-accent: #A48955;
+  --color-soft: #F0EBE0;
+
+  --font-display: "Lora", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+
+  --text-display-xl: 5rem;
+  --text-display-lg: 3.75rem;
+  --text-display-md: 2.5rem;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: var(--color-surface);
+  font-size: 17px;
+  line-height: 1.6;
+  font-feature-settings: "ss01", "cv11";
+}
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+.gold-rule {
+  display: inline-block;
+  width: 3rem;
+  height: 1px;
+  background: var(--color-accent);
+  vertical-align: middle;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(0.5rem);
+  animation: fadeInUp 600ms ease-out forwards;
+}
+
+@keyframes fadeInUp {
+  to { opacity: 1; transform: translateY(0); }
+}
