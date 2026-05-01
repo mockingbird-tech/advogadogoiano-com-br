@@ -86,13 +86,40 @@ const whatsappUrl = "https://api.whatsapp.com/send?phone=5562991168800";
 
       <aside class="md:col-span-4">
         <div class="rounded-sm bg-surface px-6 py-7 text-ink shadow-[0_24px_60px_-30px_rgba(15,18,24,0.6)] ring-1 ring-ink/5 md:px-7 md:py-8">
-          <p class="text-[11px] font-medium uppercase tracking-[0.18em] text-muted">Endereço</p>
-          <address class="mt-3 not-italic text-base leading-relaxed text-ink">
-            Centro Empresarial Sebba<br />
-            Rua C-255, nº 270, Sala 917<br />
-            Setor Nova Suíça, Goiânia/GO<br />
-            CEP 74280-010
-          </address>
+          <a
+            href="https://goo.gl/maps/TC1FwxLiyR5RyiLy6"
+            target="_blank"
+            rel="noopener"
+            class="group block"
+            aria-label="Abrir o endereço do escritório no Google Maps"
+          >
+            <div class="flex items-center justify-between gap-3">
+              <p class="text-[11px] font-medium uppercase tracking-[0.18em] text-muted">Endereço</p>
+              <svg
+                width="16"
+                height="20"
+                viewBox="0 0 16 20"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="shrink-0 transition-transform group-hover:-translate-y-0.5"
+              >
+                <path d="M8 0C3.582 0 0 3.582 0 8c0 6 8 12 8 12s8-6 8-12c0-4.418-3.582-8-8-8z" fill="#EA4335" />
+                <circle cx="8" cy="8" r="3" fill="#FFFFFF" />
+              </svg>
+            </div>
+            <address class="mt-3 not-italic text-base leading-relaxed text-ink transition-colors group-hover:text-accent">
+              Centro Empresarial Sebba<br />
+              Rua C-255, nº 270, Sala 917<br />
+              Setor Nova Suíça, Goiânia/GO<br />
+              CEP 74280-010
+            </address>
+            <p class="mt-3 inline-flex items-center gap-1.5 text-[12px] text-muted transition-colors group-hover:text-accent">
+              Abrir no Google Maps
+              <svg width="11" height="11" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" />
+              </svg>
+            </p>
+          </a>
           <div class="mt-6 border-t border-accent/40 pt-5">
             <p class="text-[11px] font-medium uppercase tracking-[0.18em] text-muted">Advogado responsável</p>
             <p class="mt-2 font-display text-lg font-semibold text-ink">Eduardo Kleber Xavier</p>
