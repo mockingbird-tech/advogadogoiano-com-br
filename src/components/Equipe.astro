@@ -13,7 +13,22 @@ const { attorneys } = Astro.props;
 ---
 
 <section id="equipe" class="bg-surface">
-  <div class="mx-auto max-w-6xl px-6 py-24 md:py-28">
+  {/* Architectural strip: narrow band of Photo B as a section seam */}
+  <div class="relative h-32 overflow-hidden md:h-40">
+    <img
+      src="/architecture-1800.jpg"
+      alt=""
+      aria-hidden="true"
+      width="1800"
+      height="1201"
+      loading="lazy"
+      decoding="async"
+      class="pointer-events-none absolute inset-0 h-full w-full object-cover [object-position:50%_30%] [filter:grayscale(100%)_brightness(1.04)]"
+    />
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-b from-transparent to-surface" aria-hidden="true"></div>
+  </div>
+
+  <div class="mx-auto max-w-6xl px-6 pb-24 pt-12 md:pb-28 md:pt-14">
     <div class="max-w-2xl">
       <p class="text-xs font-medium uppercase tracking-[0.2em] text-accent">
         Equipe <span class="gold-rule mx-3 align-middle"></span> {attorneys.length} advogados nomeados
@@ -22,7 +37,8 @@ const { attorneys } = Astro.props;
         Quem assina pelo seu caso
       </h2>
       <p class="mt-5 text-pretty text-lg text-muted">
-        Advogados com OAB-GO em exercício, distribuídos por especialidade.
+        Advogados com OAB-GO em exercício, distribuídos por especialidade. Sem
+        terceirização da peça que vai para o juiz.
       </p>
     </div>
 

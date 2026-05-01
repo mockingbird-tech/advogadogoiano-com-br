@@ -1,41 +1,32 @@
-# Assets
+# Assets — advogadogoiano.com.br
 
-## Status: BLOCKED — current site's assets cannot be hotlinked
+## Re-scrape 2026-05-01: real images recovered
 
-The existing site stores assets in a Google Cloud Storage bucket that returns **HTTP 403** to direct requests (referer-locked or signed-access only). Direct linking from the new landing **will not work**.
+The original earlier scrape gave up on the GCS-locked logo + hero. A deeper pass through the **HostGator MyWebsiteBuilder** JS data files (`storage.googleapis.com/wzukusers/...`) revealed that the actual visible imagery on the source site is hosted on **Unsplash, not GCS**, and is fully fetchable.
 
-| Asset | URL (do not use directly) | Status |
+| Asset | Source URL | Status | Local |
+|---|---|---|---|
+| Photo A · geometric monochrome wall (the source's hero background) | `https://images.unsplash.com/photo-1454117096348-e4abbeba002c?...&w=2400` | 200 OK | `_context/orig-photo-a.jpg`, `public/hero-bg-2400.jpg`, `public/hero-bg-1200.jpg` |
+| Photo B · white architectural lines (secondary use on source) | `https://images.unsplash.com/photo-1517816743773-6e0fd518b4a6?...&w=1800` | 200 OK | `_context/orig-photo-b.jpg`, `public/architecture-1800.jpg` |
+| Source-site thumbnail (renders the actual logo at low-res) | `https://storage.googleapis.com/wzsitethumbnails/site-49587589/800x500.jpg` | 200 OK (unblocked) | `_context/orig-site-thumbnail.jpg` |
+| Logo PNG (light variant) | `https://storage.googleapis.com/wzukusers/user-34859412/sites/49587589/5cf7021d836dbronGsP0/Logo-01---fundo-claro.png` | **403** referer-locked | not downloaded; recreated as inline SVG (sword + KX wordmark) in `Hero.astro` |
+
+The 403 on the high-res PNG is a per-asset hotlink lock on the Weebly/HostGator CDN. The unblocked thumbnail at `wzsitethumbnails/...` reveals the actual brand mark: a vertical sword glyph next to "KX Jurídico Especializado" in a serif. The redesign reproduces that mark as a small inline SVG (cross-pommel sword next to "KX") rather than embedding the unreadable thumbnail.
+
+## How the build uses each image
+
+| Where | Asset | Treatment |
 |---|---|---|
-| Logo (light variant) | `https://storage.googleapis.com/wzukusers/user-34859412/sites/49587589/5cf7021d836dbronGsP0/Logo-01---fundo-claro.png` | 403 |
-| Hero (existing) | `https://storage.googleapis.com/wzukusers/user-34859412/sites/49587589/5cf9a4d80d8cezINiz8k/107932-design-line-white-monochrome-wall-4556x3037.jpg` | 403 |
+| Hero (full-bleed background) | `hero-bg-2400.jpg` (md+) / `hero-bg-1200.jpg` (mobile) via `<picture>` | `object-cover`, `opacity-[0.22]`, `grayscale(100%) contrast(1.05)`, slate gradient overlay at the bottom seam. Matches the source site's actual hero treatment. |
+| Sobre (slate dark section) | `architecture-1800.jpg` | `opacity-[0.10]`, `grayscale(100%) contrast(1.15)`. Adds depth without competing with cream-on-slate text. |
+| Equipe (section seam above title) | `architecture-1800.jpg` | 32–40px tall band with `object-position: 50% 30%`, gradient fade to surface so the band reads as a transition, not a card. |
 
-## Plan for the build
+## What's still missing
 
-1. **Logo** — typeset a wordmark in the heading font (Lora, semi-bold). Use **"KX"** as the favicon initial, **"KX Jurídico"** as the nav wordmark, and **"KX Jurídico Especializado"** as the long-form on the footer. This is consistent with how serious law firms brand themselves — typography over logo file when one isn't provided.
-2. **Hero image** — no hero photograph. Per the Luxury/Refined archetype, lean on typography and generous whitespace; the hero is a left-aligned headline + subhead + single CTA, with a small ornamental rule and the firm's address as a meta line below the fold. **No stock photo of a gavel or a courtroom.**
-3. **Section dividers** — custom SVG (a single thin gold rule, optionally with a small geometric mark). No emoji, no icon font.
+- **Founder portrait** of Eduardo Kleber Xavier. Source site has none. Lead would need to provide a headshot for a future iteration.
+- **Office photo**. Helpful for the Sobre or Contato section. Not present on source.
+- **Real high-res logo file** (SVG ideally). The 403 on the GCS PNG is bypass-able only with a special token. The redesign uses a typeset wordmark + inline-SVG sword instead.
 
-## What to ask the lead before deploy
+## Favicon
 
-- Official logo file (SVG preferred), light and dark variants
-- Hex codes for primary and accent (the redesign currently uses inferred Luxury/Refined values)
-- A single high-quality photo of the office or team (optional, would lift About section)
-- A favicon (PNG 32×32 + 192×192, or SVG)
-
-## Favicon — none found on the original
-
-Probed every standard path, all 404:
-
-| Path | Result |
-|---|---|
-| `/favicon.ico` | 404 |
-| `/favicon.png` | 404 |
-| `/favicon.svg` | 404 |
-| `/apple-touch-icon.png` | 404 |
-| `/apple-touch-icon-precomposed.png` | 404 |
-| `/icon.png` | 404 |
-| `/favicon-32x32.png` | 404 |
-
-The HostGator MyWebsiteBuilder shell ships no `<link rel="icon">` either. The og:image is a builder-generated 800×500 thumbnail of the home page, unsuitable for a square favicon.
-
-**Fallback applied**: typeset "KX" wordmark in Lora 700, gold on slate, in `public/favicon.svg`. Reads as a deliberate brand mark rather than a default browser glyph. Replace with a real favicon if/when the lead provides one.
+Still no source favicon. The current `public/favicon.svg` is a typeset "KX" in Lora 700 (gold on slate). Keep until the lead provides one.
